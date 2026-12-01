@@ -6,8 +6,7 @@
 <head>
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Cadastrar Produto | Sistema de Gestão e Redução de Desperdício</title>
 
@@ -144,8 +143,7 @@
 <body class="flex min-h-screen bg-background">
 
     <!-- MENU LATERAL -->
-    <aside id="aside-placeholder"
-        class="w-[180px] shrink-0"></aside>
+    <aside id="aside-placeholder" class="w-[180px] shrink-0"></aside>
 
     <!-- CONTEÚDO PRINCIPAL -->
     <div class="flex min-w-0 flex-1 flex-col">
@@ -164,8 +162,7 @@
                         Produtos
                     </span>
 
-                    <span id="caminhoPagina"
-                        class="ml-1 font-semibold text-text">
+                    <span id="caminhoPagina" class="ml-1 font-semibold text-text">
                         / Cadastrar Produto
                     </span>
                 </div>
@@ -173,68 +170,43 @@
                 <!-- CARD DE CADASTRO -->
                 <section class="w-full rounded-md bg-white px-6 py-5">
 
-                    <h1 id="tituloFormulario"
-                        class="mb-9 text-base font-semibold text-text">
+                    <h1 id="tituloFormulario" class="mb-9 text-base font-semibold text-text">
                         Cadastrar novo produto
                     </h1>
 
                     <!-- FORMULÁRIO -->
-                    <form id="formCadastroProduto"
-                        class="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
+                    <form id="formCadastroProduto" class="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
 
                         <!-- NOME DO PRODUTO -->
                         <div class="flex flex-col">
 
-                            <label for="nomeProduto"
-                                class="mb-2 text-xs font-medium text-text">
+                            <label for="nomeProduto" class="mb-2 text-xs font-medium text-text">
                                 Nome do produto
                                 <span class="text-red-600">*</span>
                             </label>
 
-                            <div id="grupoNomeProduto"
-                                class="campo-com-lista">
+                            <div id="grupoNomeProduto" class="campo-com-lista">
 
                                 <!-- CAMPO PARA DIGITAR O NOME -->
-                                <input
-                                    type="text"
-                                    id="nomeProduto"
-                                    name="nomeProduto"
-                                    placeholder="Ex.: Leite Integral"
-                                    autocomplete="off"
-                                    maxlength="150"
-                                    required
-                                    role="combobox"
-                                    aria-autocomplete="list"
-                                    aria-expanded="false"
-                                    aria-controls="listaNomesProdutos"
+                                <input type="text" id="nomeProduto" name="nomeProduto" placeholder="Ex.: Leite Integral"
+                                    autocomplete="off" maxlength="150" required role="combobox" aria-autocomplete="list"
+                                    aria-expanded="false" aria-controls="listaNomesProdutos"
                                     class="h-[28px] w-full rounded border border-gray-400 bg-[#e9ebee] px-3 text-[11px] text-text outline-none">
 
                                 <!-- SETINHA DO NOME -->
-                                <button
-                                    id="setaNomeProduto"
-                                    type="button"
-                                    class="botao-lista"
-                                    aria-label="Mostrar nomes dos produtos"
-                                    aria-controls="listaNomesProdutos"
+                                <button id="setaNomeProduto" type="button" class="botao-lista"
+                                    aria-label="Mostrar nomes dos produtos" aria-controls="listaNomesProdutos"
                                     aria-expanded="false">
 
-                                    <svg viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2.5"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true">
-                                        <path d="m6 9 6 6 6-6"/>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="m6 9 6 6 6-6" />
                                     </svg>
                                 </button>
 
                                 <!-- LISTA DE NOMES CADASTRADOS -->
-                                <div id="listaNomesProdutos"
-                                    class="lista-sugestoes"
-                                    role="listbox"
-                                    aria-label="Nomes de produtos cadastrados"
-                                    hidden>
+                                <div id="listaNomesProdutos" class="lista-sugestoes" role="listbox"
+                                    aria-label="Nomes de produtos cadastrados" hidden>
                                 </div>
                             </div>
                         </div>
@@ -242,56 +214,34 @@
                         <!-- CATEGORIA -->
                         <div class="flex flex-col">
 
-                            <label for="categoria"
-                                class="mb-2 text-xs font-medium text-text">
+                            <label for="categoria" class="mb-2 text-xs font-medium text-text">
                                 Categoria
                                 <span class="text-red-600">*</span>
                             </label>
 
-                            <div id="grupoCategoria"
-                                class="campo-com-lista">
+                            <div id="grupoCategoria" class="campo-com-lista">
 
                                 <!-- CAMPO PARA DIGITAR A CATEGORIA -->
-                                <input
-                                    type="text"
-                                    id="categoria"
-                                    name="categoria"
-                                    placeholder="Digite ou selecione uma categoria"
-                                    autocomplete="off"
-                                    maxlength="100"
-                                    required
-                                    role="combobox"
-                                    aria-autocomplete="list"
-                                    aria-expanded="false"
+                                <input type="text" id="categoria" name="categoria"
+                                    placeholder="Digite ou selecione uma categoria" autocomplete="off" maxlength="100"
+                                    required role="combobox" aria-autocomplete="list" aria-expanded="false"
                                     aria-controls="listaCategorias"
                                     class="h-[28px] w-full rounded border border-gray-400 bg-[#e9ebee] px-3 text-[11px] text-text outline-none">
 
                                 <!-- SETINHA DA CATEGORIA -->
-                                <button
-                                    id="setaCategoria"
-                                    type="button"
-                                    class="botao-lista"
-                                    aria-label="Mostrar categorias"
-                                    aria-controls="listaCategorias"
+                                <button id="setaCategoria" type="button" class="botao-lista"
+                                    aria-label="Mostrar categorias" aria-controls="listaCategorias"
                                     aria-expanded="false">
 
-                                    <svg viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2.5"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true">
-                                        <path d="m6 9 6 6 6-6"/>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="m6 9 6 6 6-6" />
                                     </svg>
                                 </button>
 
                                 <!-- LISTA DE CATEGORIAS CADASTRADAS -->
-                                <div id="listaCategorias"
-                                    class="lista-sugestoes"
-                                    role="listbox"
-                                    aria-label="Categorias cadastradas"
-                                    hidden>
+                                <div id="listaCategorias" class="lista-sugestoes" role="listbox"
+                                    aria-label="Categorias cadastradas" hidden>
                                 </div>
                             </div>
                         </div>
@@ -299,8 +249,7 @@
                         <!-- QUANTIDADE E UNIDADE DE MEDIDA -->
                         <div class="flex flex-col">
 
-                            <label for="quantidadeUnidade"
-                                class="mb-2 text-xs font-medium text-text">
+                            <label for="quantidadeUnidade" class="mb-2 text-xs font-medium text-text">
                                 Unidade de Medida
                                 <span class="text-red-600">*</span>
                             </label>
@@ -308,21 +257,12 @@
                             <div class="flex gap-2">
 
                                 <!-- QUANTIDADE -->
-                                <input
-                                    type="number"
-                                    id="quantidadeUnidade"
-                                    name="quantidadeUnidade"
-                                    placeholder="Ex.: 1"
-                                    min="0.001"
-                                    step="0.001"
-                                    required
+                                <input type="number" id="quantidadeUnidade" name="quantidadeUnidade"
+                                    placeholder="Ex.: 1" min="0.001" step="0.001" required
                                     class="h-[28px] w-[120px] rounded border border-gray-400 bg-[#e9ebee] px-3 text-[11px] text-text outline-none">
 
                                 <!-- UNIDADE -->
-                                <select
-                                    id="unidadeMedida"
-                                    name="unidadeMedida"
-                                    required
+                                <select id="unidadeMedida" name="unidadeMedida" required
                                     class="h-[28px] flex-1 rounded border border-gray-400 bg-[#e9ebee] px-3 text-[11px] text-text outline-none">
 
                                     <option value="">
@@ -355,16 +295,12 @@
                         <!-- STATUS DO PRODUTO -->
                         <div class="flex flex-col">
 
-                            <label for="status"
-                                class="mb-2 text-xs font-medium text-text">
+                            <label for="status" class="mb-2 text-xs font-medium text-text">
                                 Status
                                 <span class="text-red-600">*</span>
                             </label>
 
-                            <select
-                                id="status"
-                                name="status"
-                                required
+                            <select id="status" name="status" required
                                 class="h-[28px] w-full rounded border border-gray-400 bg-[#e9ebee] px-3 text-[11px] text-text outline-none">
 
                                 <option value="ativo">
@@ -380,41 +316,31 @@
                         <!-- OBSERVAÇÃO -->
                         <div class="mt-4 flex flex-col md:col-span-2">
 
-                            <label for="observacao"
-                                class="mb-2 text-xs font-medium text-text">
+                            <label for="observacao" class="mb-2 text-xs font-medium text-text">
                                 Observação
                                 <span class="text-red-600">*</span>
                             </label>
 
                             <!-- Espaçamento para alinhar o texto -->
-                            <textarea
-                                id="observacao"
-                                name="observacao"
-                                placeholder="Informações adicionais do produto"
+                            <textarea id="observacao" name="observacao" placeholder="Informações adicionais do produto"
                                 required
                                 class="h-[28px] w-full rounded border border-gray-400 bg-[#e9ebee] px-3 py-[6px] text-[11px] leading-[14px] text-text outline-none"></textarea>
                         </div>
 
                         <!-- MENSAGENS DE ERRO -->
-                        <p id="mensagemFormulario"
-                            class="hidden text-xs text-red-600 md:col-span-2"
-                            role="alert"></p>
+                        <p id="mensagemFormulario" class="hidden text-xs text-red-600 md:col-span-2" role="alert"></p>
 
                         <!-- BOTÕES DO FORMULÁRIO -->
                         <div class="mt-7 flex justify-end gap-3 md:col-span-2">
 
                             <!-- BOTÃO CANCELAR -->
-                            <button
-                                id="botaoCancelar"
-                                type="button"
+                            <button id="botaoCancelar" type="button"
                                 class="flex h-[28px] w-[92px] cursor-pointer items-center justify-center rounded bg-primary-dark text-[10px] font-semibold text-white">
                                 Cancelar
                             </button>
 
                             <!-- BOTÃO CADASTRAR OU SALVAR -->
-                            <button
-                                id="botaoSalvar"
-                                type="submit"
+                            <button id="botaoSalvar" type="submit"
                                 class="flex h-[28px] w-[150px] cursor-pointer items-center justify-center rounded bg-gray-200 text-[10px] font-medium text-text disabled:opacity-50">
                                 Cadastrar novo produto
                             </button>
@@ -429,6 +355,57 @@
         <div id="footer-placeholder"></div>
     </div>
 
+    <!-- MODAL DE SUCESSO -->
+    <div id="modalSucesso" class="
+        fixed inset-0 z-[9999]
+        hidden items-center justify-center
+        bg-black/50 p-5
+        backdrop-blur-[4px]
+    " role="dialog" aria-modal="true" aria-labelledby="tituloModalSucesso" aria-describedby="descricaoModalSucesso"
+        tabindex="-1">
+
+        <!-- Caixa central -->
+        <div id="caixaModalSucesso" class="
+            flex w-full max-w-[360px]
+            translate-y-3 scale-95
+            flex-col items-center gap-[14px]
+            rounded-2xl bg-white
+            px-7 py-8 text-center
+            opacity-0 shadow-2xl
+            transition-all duration-300 ease-out
+        ">
+
+            <!-- Ícone de sucesso -->
+            <div class="
+                flex size-12 items-center justify-center
+                rounded-full bg-[#174F54]
+                text-[26px] font-bold text-white
+            " aria-hidden="true">
+                ✓
+            </div>
+
+            <!-- Título -->
+            <h2 id="tituloModalSucesso" class="text-[20px] font-semibold text-[#174F54]">
+                Produto cadastrado com sucesso!
+            </h2>
+
+            <!-- Spinner -->
+            <div class="
+                mt-1 size-7 animate-spin
+                rounded-full border-[3px]
+                border-[#B8CECB]
+                border-t-[#174F54]
+            " aria-hidden="true"></div>
+
+            <!-- Redirecionamento -->
+            <p id="descricaoModalSucesso" class="text-[12px] text-[#174F54]">
+                Redirecionando para todos os produtos...
+            </p>
+
+        </div>
+
+    </div>
+
     <!-- CARREGAMENTO DOS COMPONENTES -->
     <script src="../../public/js/load-partials.js"></script>
 
@@ -436,4 +413,5 @@
     <script src="../../public/js/cadastro-produtos.js"></script>
 
 </body>
+
 </html>

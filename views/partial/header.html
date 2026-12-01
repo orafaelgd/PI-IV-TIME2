@@ -1,5 +1,5 @@
-<!--  Author: Rafael Gaudencio Dias -->
-<!--  Ra: 25018953 -->
+<!-- Author: Rafael Gaudencio Dias -->
+<!-- Ra: 25018953 -->
 
 <!-- CABEÇALHO DO SISTEMA ECOSTOCK -->
 <header class="px-3 pt-3 sm:pt-5">
@@ -16,7 +16,6 @@
     <div class="flex shrink-0 items-center gap-2 text-white">
 
       <!-- BOTÃO DE PERFIL -->
-      <!-- Direciona para a tela de dados do usuário -->
       <a
         href="/views/pages/dados-do-usuario.html"
         class="flex size-6 items-center justify-center rounded-full bg-primary-darker transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -33,7 +32,6 @@
       </a>
 
       <!-- BOTÃO DE INÍCIO -->
-      <!-- Direciona para a tela Dashboard -->
       <a
         href="/views/pages/dashboard.html"
         class="flex size-6 items-center justify-center rounded bg-primary-darker transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -48,6 +46,40 @@
           class="size-5"
         >
       </a>
+
+      <!-- BOTÃO SAIR DA CONTA -->
+      <button
+        id="btnSairHeader"
+        type="button"
+        class="flex size-6 cursor-pointer items-center justify-center rounded bg-primary-darker text-white transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        aria-label="Sair da conta"
+        title="Sair da conta"
+
+        onclick="
+          sessionStorage.removeItem('token');
+          sessionStorage.removeItem('usuario');
+          window.location.replace('/views/pages/login-usuario.html');
+        "
+      >
+
+        <!-- ÍCONE DE SAÍDA -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          class="size-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M10 17l5-5-5-5"/>
+          <path d="M15 12H3"/>
+          <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
+        </svg>
+
+      </button>
 
     </div>
 

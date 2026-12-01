@@ -33,6 +33,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const produtoId = parametros.get("id");
     const editando = Boolean(produtoId);
 
+    let enviando = false;
+
     // VERIFICAR SESSÃO
 
     // Recupera o token salvo pelo login
@@ -104,6 +106,50 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         return resposta;
+    }
+
+    // MODAL DE SUCESSO
+
+    async function exibirModalSucessoProduto() {
+
+        const modal = document.getElementById("modalSucesso");
+        const caixa = document.getElementById("caixaModalSucesso");
+        const titulo = document.getElementById("tituloModalSucesso");
+
+        titulo.textContent = editando
+            ? "Produto atualizado com sucesso!"
+            : "Produto cadastrado com sucesso!";
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        document.body.style.overflow = "hidden";
+
+        modal.focus();
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+
+                caixa.classList.remove(
+                    "opacity-0",
+                    "translate-y-3",
+                    "scale-95"
+                );
+
+                caixa.classList.add(
+                    "opacity-100",
+                    "translate-y-0",
+                    "scale-100"
+                );
+
+            });
+        });
+
+        await new Promise((resolve) => {
+            setTimeout(resolve, 2000);
+        });
+
+        window.location.href = "todos-produtos.html";
     }
 
     // MENSAGENS DE ERRO
@@ -329,8 +375,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         function abrir(usarFiltro = true) {
 
-            // Fecha a outra lista antes de abrir esta
-            fecharTodas(this);
+            // Fecha as listas antes de abrir a atual
+            fecharTodas();
 
             desenhar(usarFiltro);
 
@@ -342,7 +388,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // CLICAR NA SETINHA
 
-        // Abre a lista completa mesmo com texto digitado
+        // Abre ou fecha a lista completa
         botao.addEventListener("click", () => {
 
             if (estaAberta()) {
@@ -356,12 +402,25 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         });
 
+        // CLICAR NO CAMPO
+
+        // Abre todas as opções cadastradas ao clicar
+        // em qualquer parte do campo de preenchimento
+        campo.addEventListener("click", () => {
+
+            if (!estaAberta()) {
+                abrir(false);
+            }
+
+        });
+
         // DIGITAR NO CAMPO
 
-        // Abre sugestões que correspondem ao texto
+        // Filtra as sugestões conforme o texto digitado
         campo.addEventListener("input", () => {
 
             abrir(true);
+
         });
 
         // NAVEGAÇÃO PELO TECLADO
@@ -373,7 +432,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 evento.preventDefault();
 
                 if (!estaAberta()) {
-                    abrir(true);
+                    abrir(false);
                 }
 
                 destacar(indiceAtivo + 1);
@@ -384,10 +443,21 @@ document.addEventListener("DOMContentLoaded", async () => {
                 evento.preventDefault();
 
                 if (!estaAberta()) {
-                    abrir(true);
+                    abrir(false);
                 }
 
-                destacar(indiceAtivo - 1);
+                if (indiceAtivo === -1) {
+
+                    const botoes =
+                        lista.querySelectorAll(".opcao-sugestao");
+
+                    destacar(botoes.length - 1);
+
+                } else {
+
+                    destacar(indiceAtivo - 1);
+
+                }
             }
 
             // Seleciona a opção destacada
@@ -652,6 +722,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         evento.preventDefault();
 
+        if (enviando) {
+            return;
+        }
+
         mensagem.classList.add("hidden");
 
         // Verifica a sessão antes de salvar
@@ -686,11 +760,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         };
 
         // Desativa o botão durante o cadastro
+        enviando = true;
         botaoSalvar.disabled = true;
 
         botaoSalvar.textContent = editando
             ? "Salvando..."
             : "Cadastrando...";
+
+        let sucesso = false;
 
         try {
 
@@ -713,28 +790,13 @@ document.addEventListener("DOMContentLoaded", async () => {
                 body: JSON.stringify(produto)
             });
 
-            const dados = await lerResposta(resposta);
+            // Confirma o sucesso da operação
+            await lerResposta(resposta);
 
-            alert(
-                dados.mensagem ||
-                (editando
-                    ? "Produto atualizado com sucesso!"
-                    : "Produto cadastrado com sucesso!")
-            );
+            sucesso = true;
 
-            if (editando) {
-
-                window.location.href = "todos-produtos.html";
-
-            } else {
-
-                // Limpa os campos após o cadastro
-                formulario.reset();
-
-                // Atualiza as listas com os novos registros
-                await carregarCategorias();
-                await carregarNomesProdutos();
-            }
+            // Exibe o modal de sucesso
+            await exibirModalSucessoProduto();
 
         } catch (erro) {
 
@@ -746,11 +808,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         } finally {
 
-            botaoSalvar.disabled = false;
+            if (!sucesso) {
 
-            botaoSalvar.textContent = editando
-                ? "Salvar alterações"
-                : "Cadastrar novo produto";
+                enviando = false;
+                botaoSalvar.disabled = false;
+
+                botaoSalvar.textContent = editando
+                    ? "Salvar alterações"
+                    : "Cadastrar novo produto";
+
+            }
         }
     });
 

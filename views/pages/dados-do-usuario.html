@@ -19,89 +19,66 @@
   >
 </head>
 
-
 <body class="flex min-h-screen bg-background">
 
   <!-- Sidebar -->
-
   <aside
     id="aside-placeholder"
     class="w-[180px] shrink-0"
   ></aside>
 
-
   <!-- Área principal -->
-
   <div class="flex min-w-0 flex-1 flex-col">
 
     <!-- Header -->
     <div id="header-placeholder"></div>
 
-
     <!-- Conteúdo da página -->
-
     <main class="flex-1">
 
       <div class="w-full px-8 pt-12 pb-8">
 
         <!-- Título -->
-        <h1
-          class="
-            mb-9
-            text-[18px]
-            font-normal
-            text-text
-          "
-        >
+        <h1 class="mb-9 text-[18px] font-normal text-text">
           Dados do Usuário
         </h1>
 
-        <!-- Retorno de carregamento, erro e sucesso da API -->
+        <!-- Retorno da API -->
         <p
           id="statusPerfil"
           role="status"
           aria-live="polite"
-          class="mb-6 hidden rounded-[6px] border border-border bg-white px-4 py-3 text-[12px] text-text"
+          class="mb-6 hidden rounded-[6px] border border-border
+                 bg-white px-4 py-3 text-[12px] text-text"
         ></p>
 
         <!-- Card do usuário -->
-
         <section
           class="
             grid
             grid-cols-1
             gap-6
             rounded-[6px]
-            bg-[#E0E0E0]
+            bg-white
             px-7
             py-4
-
             lg:grid-cols-[1fr_1fr_130px]
             lg:items-center
           "
         >
 
-
           <!-- Coluna esquerda -->
-
           <div>
 
             <!-- Nome -->
             <h2
               id="nomeUsuario"
-              class="
-                mb-4
-                text-[18px]
-                font-normal
-                text-text
-              "
+              class="mb-4 text-[18px] font-normal text-text"
             >
               Carregando...
             </h2>
 
-
             <!-- E-mail -->
-
             <div class="mb-5">
 
               <!-- Visualização -->
@@ -122,21 +99,15 @@
 
                 </p>
 
-
                 <button
                   id="btnEditarEmail"
                   type="button"
                   aria-label="Editar e-mail"
-
                   class="
-                    flex
-                    size-6
-                    cursor-pointer
-                    items-center
-                    justify-center
+                    flex size-6 cursor-pointer
+                    items-center justify-center
                     text-primary-darker
-                    transition
-                    hover:scale-110
+                    transition hover:scale-110
                   "
                 >
 
@@ -155,8 +126,7 @@
 
               </div>
 
-
-              <!-- Edição -->
+              <!-- Edição de e-mail -->
               <div
                 id="edicaoEmail"
                 class="hidden"
@@ -169,70 +139,42 @@
                   maxlength="150"
                   autocomplete="email"
                   aria-describedby="erroEmailUsuario"
-
                   class="
-                    h-[32px]
-                    w-full
-                    max-w-[280px]
-                    rounded-[4px]
-                    border
-                    border-border
-                    bg-white
-                    px-3
-                    text-[13px]
-                    text-text
-                    outline-none
-                    focus:border-primary
+                    h-[32px] w-full max-w-[280px]
+                    rounded-[4px] border border-border
+                    bg-white px-3 text-[13px] text-text
+                    outline-none focus:border-primary
                     aria-invalid:border-danger
                   "
                 >
 
-
                 <p
                   id="erroEmailUsuario"
-                  class="
-                    mt-1
-                    hidden
-                    text-[11px]
-                    text-danger
-                  "
+                  class="mt-1 hidden text-[11px] text-danger"
                 ></p>
-
 
                 <div class="mt-2 flex gap-2">
 
                   <button
                     id="btnSalvarEmail"
                     type="button"
-
                     class="
-                      rounded-[4px]
-                      bg-primary
-                      px-3
-                      py-1
-                      text-[11px]
-                      text-white
-                      transition
+                      rounded-[4px] bg-primary
+                      px-3 py-1 text-[11px]
+                      text-white transition
                       hover:bg-primary-dark
                     "
                   >
                     Salvar
                   </button>
 
-
                   <button
                     id="btnCancelarEmail"
                     type="button"
-
                     class="
-                      rounded-[4px]
-                      border
-                      border-border
-                      px-3
-                      py-1
-                      text-[11px]
-                      text-text
-                      transition
+                      rounded-[4px] border border-border
+                      px-3 py-1 text-[11px]
+                      text-text transition
                       hover:bg-white/60
                     "
                   >
@@ -245,31 +187,18 @@
 
             </div>
 
-
-            <!-- Cargo -->
-            <p class="text-[13px] text-text">
-
-              <span class="font-semibold">
-                Cargo:
-              </span>
-
-              <span id="cargoUsuario">
-                Não informado
-              </span>
-
-            </p>
+            <!-- Cargo oculto para compatibilidade com o JavaScript -->
+            <span
+              id="cargoUsuario"
+              class="hidden"
+            ></span>
 
           </div>
 
-
-
           <!-- Coluna central -->
-
           <div class="lg:pt-9">
 
-
             <!-- Telefone -->
-
             <div class="mb-5">
 
               <!-- Visualização -->
@@ -290,21 +219,15 @@
 
                 </p>
 
-
                 <button
                   id="btnEditarTelefone"
                   type="button"
                   aria-label="Editar telefone"
-
                   class="
-                    flex
-                    size-6
-                    cursor-pointer
-                    items-center
-                    justify-center
+                    flex size-6 cursor-pointer
+                    items-center justify-center
                     text-primary-darker
-                    transition
-                    hover:scale-110
+                    transition hover:scale-110
                   "
                 >
 
@@ -323,8 +246,7 @@
 
               </div>
 
-
-              <!-- Edição -->
+              <!-- Edição de telefone -->
               <div
                 id="edicaoTelefone"
                 class="hidden"
@@ -339,70 +261,42 @@
                   autocomplete="tel"
                   placeholder="(19) 99999-9999"
                   aria-describedby="erroTelefoneUsuario"
-
                   class="
-                    h-[32px]
-                    w-full
-                    max-w-[220px]
-                    rounded-[4px]
-                    border
-                    border-border
-                    bg-white
-                    px-3
-                    text-[13px]
-                    text-text
-                    outline-none
-                    focus:border-primary
+                    h-[32px] w-full max-w-[220px]
+                    rounded-[4px] border border-border
+                    bg-white px-3 text-[13px] text-text
+                    outline-none focus:border-primary
                     aria-invalid:border-danger
                   "
                 >
 
-
                 <p
                   id="erroTelefoneUsuario"
-                  class="
-                    mt-1
-                    hidden
-                    text-[11px]
-                    text-danger
-                  "
+                  class="mt-1 hidden text-[11px] text-danger"
                 ></p>
-
 
                 <div class="mt-2 flex gap-2">
 
                   <button
                     id="btnSalvarTelefone"
                     type="button"
-
                     class="
-                      rounded-[4px]
-                      bg-primary
-                      px-3
-                      py-1
-                      text-[11px]
-                      text-white
-                      transition
+                      rounded-[4px] bg-primary
+                      px-3 py-1 text-[11px]
+                      text-white transition
                       hover:bg-primary-dark
                     "
                   >
                     Salvar
                   </button>
 
-
                   <button
                     id="btnCancelarTelefone"
                     type="button"
-
                     class="
-                      rounded-[4px]
-                      border
-                      border-border
-                      px-3
-                      py-1
-                      text-[11px]
-                      text-text
-                      transition
+                      rounded-[4px] border border-border
+                      px-3 py-1 text-[11px]
+                      text-text transition
                       hover:bg-white/60
                     "
                   >
@@ -415,10 +309,7 @@
 
             </div>
 
-
-
             <!-- Senha -->
-
             <div class="flex items-center gap-3">
 
               <p class="text-[13px] text-text">
@@ -433,18 +324,13 @@
 
               </p>
 
-
               <button
                 id="btnAlterarSenha"
                 type="button"
-
                 class="
-                  cursor-pointer
-                  text-[12px]
-                  text-primary-darker
-                  underline
-                  transition
-                  hover:text-primary
+                  cursor-pointer text-[12px]
+                  text-primary-darker underline
+                  transition hover:text-primary
                 "
               >
                 Alterar senha
@@ -454,76 +340,49 @@
 
           </div>
 
-
-
-          <!-- Foto -->
-
+          <!-- Foto do usuário -->
           <div
             class="
-              flex
-              flex-col
-              items-center
-              justify-center
+              flex flex-col
+              items-center justify-center
             "
           >
 
             <!-- Foto -->
             <div
               class="
-                flex
-                size-[86px]
-                items-center
-                justify-center
-                overflow-hidden
-                rounded-full
+                flex size-[86px]
+                items-center justify-center
+                overflow-hidden rounded-full
                 bg-[#C3C3C3]
               "
             >
 
               <span
                 id="fotoPlaceholder"
-
-                class="
-                  text-[16px]
-                  font-semibold
-                  text-text
-                "
+                class="text-[16px] font-semibold text-text"
               >
                 ?
               </span>
-
 
               <img
                 id="fotoUsuario"
                 src=""
                 alt="Foto do usuário"
-
-                class="
-                  hidden
-                  h-full
-                  w-full
-                  object-cover
-                "
+                class="hidden h-full w-full object-cover"
               >
 
             </div>
-
 
             <!-- Alterar foto -->
             <button
               id="btnAlterarFoto"
               type="button"
-
               class="
-                mt-2
-                flex
-                cursor-pointer
-                items-center
-                gap-1.5
-                text-[12px]
-                text-text-secondary
-                transition
-                hover:text-primary
+                mt-2 flex cursor-pointer
+                items-center gap-1.5
+                text-[12px] text-text-secondary
+                transition hover:text-primary
               "
             >
 
@@ -531,15 +390,9 @@
                 Alterar foto
               </span>
 
-
               <svg
                 viewBox="0 0 24 24"
-
-                class="
-                  size-[16px]
-                  text-primary-darker
-                "
-
+                class="size-[16px] text-primary-darker"
                 fill="currentColor"
                 aria-hidden="true"
               >
@@ -552,7 +405,6 @@
 
             </button>
 
-
             <input
               id="inputFotoUsuario"
               type="file"
@@ -560,18 +412,61 @@
               class="hidden"
             >
 
-
             <p
               id="erroFotoUsuario"
-
               class="
-                mt-1
-                hidden
-                text-center
-                text-[10px]
-                text-danger
+                mt-1 hidden text-center
+                text-[10px] text-danger
               "
             ></p>
+
+          </div>
+
+          <!-- BOTÃO SAIR DA CONTA -->
+          <div class="flex justify-end lg:col-span-3">
+
+            <button
+              id="btnSair"
+              type="button"
+              class="
+                flex
+                h-[34px]
+                cursor-pointer
+                items-center
+                justify-center
+                gap-2
+                rounded-[5px]
+                bg-[#174F54]
+                px-5
+                text-[12px]
+                font-semibold
+                text-white
+                transition
+                hover:bg-[#123F43]
+                active:scale-[0.99]
+              "
+            >
+
+              <!-- Ícone de saída -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                class="size-[16px]"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M10 17l5-5-5-5"/>
+                <path d="M15 12H3"/>
+                <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
+              </svg>
+
+              Sair da conta
+
+            </button>
 
           </div>
 
@@ -581,28 +476,19 @@
 
     </main>
 
-
     <!-- Footer -->
     <div id="footer-placeholder"></div>
 
   </div>
 
 
-
-  <!-- Modal - Alterar senha -->
-
+  <!-- MODAL - ALTERAR SENHA -->
   <div
     id="modalAlterarSenha"
-
     class="
-      fixed
-      inset-0
-      z-50
-      hidden
-      items-center
-      justify-center
-      bg-black/40
-      p-4
+      fixed inset-0 z-50 hidden
+      items-center justify-center
+      bg-black/40 p-4
     "
   >
 
@@ -610,65 +496,57 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="tituloAlterarSenha"
-
       class="
-        w-full
-        max-w-[360px]
+        w-full max-w-[360px]
         rounded-[8px]
-        bg-background
-        p-6
-        shadow-lg
+        bg-background p-6 shadow-lg
       "
     >
 
       <!-- Título do modal -->
       <h2
         id="tituloAlterarSenha"
-
-        class="
-          mb-5
-          text-[18px]
-          font-semibold
-          text-text
-        "
+        class="mb-5 text-[18px] font-semibold text-text"
       >
         Alterar senha
       </h2>
 
-
-
-      <!-- Senha atual: necessária para autorizar a alteração -->
+      <!-- Senha atual -->
       <div class="mb-4">
-        <label for="senhaAtual" class="mb-1.5 block text-[13px] text-text">
+
+        <label
+          for="senhaAtual"
+          class="mb-1.5 block text-[13px] text-text"
+        >
           Senha atual
         </label>
+
         <input
           id="senhaAtual"
           type="password"
           autocomplete="current-password"
           maxlength="1000"
           placeholder="Digite sua senha atual"
-          class="h-[36px] w-full rounded-[4px] border border-border bg-white px-3 text-[13px] text-text outline-none placeholder:text-text-secondary focus:border-primary"
+          class="
+            h-[36px] w-full rounded-[4px]
+            border border-border bg-white
+            px-3 text-[13px] text-text
+            outline-none placeholder:text-text-secondary
+            focus:border-primary
+          "
         >
+
       </div>
 
       <!-- Nova senha -->
-
       <div class="mb-4">
 
         <label
           for="novaSenha"
-
-          class="
-            mb-1.5
-            block
-            text-[13px]
-            text-text
-          "
+          class="mb-1.5 block text-[13px] text-text"
         >
           Nova senha
         </label>
-
 
         <div class="relative">
 
@@ -678,37 +556,23 @@
             autocomplete="new-password"
             maxlength="50"
             placeholder="Digite a nova senha"
-
             class="
-              h-[36px]
-              w-full
-              rounded-[4px]
-              border
-              border-border
-              bg-white
-              px-3
-              pr-10
-              text-[13px]
-              text-text
-              outline-none
-              placeholder:text-text-secondary
+              h-[36px] w-full rounded-[4px]
+              border border-border bg-white
+              px-3 pr-10 text-[13px] text-text
+              outline-none placeholder:text-text-secondary
               focus:border-primary
             "
           >
 
-
-          <!-- Olho -->
+          <!-- Mostrar nova senha -->
           <button
             id="btnMostrarNovaSenha"
             type="button"
             aria-label="Mostrar senha"
-
             class="
-              absolute
-              right-3
-              top-1/2
-              -translate-y-1/2
-              cursor-pointer
+              absolute right-3 top-1/2
+              -translate-y-1/2 cursor-pointer
               text-primary-darker
             "
           >
@@ -726,11 +590,7 @@
                 d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z"
               />
 
-              <circle
-                cx="12"
-                cy="12"
-                r="2.8"
-              />
+              <circle cx="12" cy="12" r="2.8"/>
 
             </svg>
 
@@ -740,25 +600,15 @@
 
       </div>
 
-
-
       <!-- Confirmar nova senha -->
-
       <div>
 
         <label
           for="confirmarNovaSenha"
-
-          class="
-            mb-1.5
-            block
-            text-[13px]
-            text-text
-          "
+          class="mb-1.5 block text-[13px] text-text"
         >
           Confirmar nova senha
         </label>
-
 
         <div class="relative">
 
@@ -768,37 +618,23 @@
             autocomplete="new-password"
             maxlength="50"
             placeholder="Digite novamente"
-
             class="
-              h-[36px]
-              w-full
-              rounded-[4px]
-              border
-              border-border
-              bg-white
-              px-3
-              pr-10
-              text-[13px]
-              text-text
-              outline-none
-              placeholder:text-text-secondary
+              h-[36px] w-full rounded-[4px]
+              border border-border bg-white
+              px-3 pr-10 text-[13px] text-text
+              outline-none placeholder:text-text-secondary
               focus:border-primary
             "
           >
 
-
-          <!-- Olho -->
+          <!-- Mostrar confirmação de senha -->
           <button
             id="btnMostrarConfirmacaoSenha"
             type="button"
             aria-label="Mostrar senha"
-
             class="
-              absolute
-              right-3
-              top-1/2
-              -translate-y-1/2
-              cursor-pointer
+              absolute right-3 top-1/2
+              -translate-y-1/2 cursor-pointer
               text-primary-darker
             "
           >
@@ -816,11 +652,7 @@
                 d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z"
               />
 
-              <circle
-                cx="12"
-                cy="12"
-                r="2.8"
-              />
+              <circle cx="12" cy="12" r="2.8"/>
 
             </svg>
 
@@ -830,65 +662,34 @@
 
       </div>
 
-
-
       <!-- Mensagem de erro -->
       <p
         id="erroSenhaUsuario"
-
-        class="
-          mt-1
-          hidden
-          text-[11px]
-          text-danger
-        "
+        class="mt-1 hidden text-[11px] text-danger"
       ></p>
 
-
-
       <!-- Botões -->
-      <div
-        class="
-          mt-5
-          flex
-          justify-end
-          gap-2
-        "
-      >
+      <div class="mt-5 flex justify-end gap-2">
 
         <button
           id="btnCancelarSenha"
           type="button"
-
           class="
-            rounded-[5px]
-            border
-            border-border
-            px-4
-            py-2
-            text-[12px]
-            text-text
-            transition
-            hover:bg-white
+            rounded-[5px] border border-border
+            px-4 py-2 text-[12px] text-text
+            transition hover:bg-white
           "
         >
           Cancelar
         </button>
 
-
         <button
           id="btnSalvarSenha"
           type="button"
-
           class="
-            rounded-[5px]
-            bg-primary
-            px-4
-            py-2
-            text-[12px]
-            text-white
-            transition
-            hover:bg-primary-dark
+            rounded-[5px] bg-primary
+            px-4 py-2 text-[12px] text-white
+            transition hover:bg-primary-dark
           "
         >
           Salvar
@@ -901,11 +702,27 @@
   </div>
 
 
-
   <!-- JavaScript -->
-
   <script src="../../public/js/load-partials.js"></script>
   <script src="../../public/js/dados-do-usuario.js"></script>
+
+
+  <!-- ENCERRAMENTO DA SESSÃO -->
+  <script>
+
+    document.getElementById("btnSair")
+      .addEventListener("click", () => {
+
+        // Remove os dados da sessão do usuário
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("usuario");
+
+        // Redireciona para a tela de login
+        window.location.replace("./login-usuario.html");
+
+      });
+
+  </script>
 
 </body>
 

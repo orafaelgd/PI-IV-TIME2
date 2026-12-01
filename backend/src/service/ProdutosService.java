@@ -261,11 +261,13 @@ public class ProdutosService {
         BigDecimal quantidade;
 
         try {
+
             quantidade = new BigDecimal(
                 quantidadeTexto.replace(",", ".")
             );
 
         } catch (NumberFormatException erro) {
+
             throw new IllegalArgumentException(
                 "Quantidade da unidade invalida."
             );
@@ -277,6 +279,7 @@ public class ProdutosService {
                 BigDecimal.valueOf(Double.MAX_VALUE)
             ) > 0
         ) {
+
             throw new IllegalArgumentException(
                 "Quantidade da unidade invalida."
             );
@@ -295,6 +298,7 @@ public class ProdutosService {
         // VALIDAR STATUS
 
         if (!Set.of("ativo", "inativo").contains(status)) {
+
             throw new IllegalArgumentException(
                 "Status invalido."
             );
@@ -306,6 +310,7 @@ public class ProdutosService {
             observacao.isEmpty() ||
             observacao.length() > 1000
         ) {
+
             throw new IllegalArgumentException(
                 "Observacao invalida."
             );
@@ -604,6 +609,7 @@ public class ProdutosService {
 
         // Valida o status informado
         if (!Set.of("ativo", "inativo").contains(status)) {
+
             throw new IllegalArgumentException(
                 "Status invalido."
             );
@@ -634,7 +640,9 @@ public class ProdutosService {
 
     // LISTAR PRODUTOS
 
-    // Retorna somente produtos do usuário autenticado
+    // Retorna somente produtos do usuário autenticado.
+    // O preço unitário corresponde à aquisição mais recente.
+
     public Document listarProdutos(ObjectId usuarioId) {
 
         List<Document> listaProdutos = new ArrayList<>();
@@ -656,70 +664,82 @@ public class ProdutosService {
             BigDecimal quantidadeTotal =
                 BigDecimal.ZERO;
 
-            BigDecimal custoEstoque =
-                BigDecimal.ZERO;
+            String precoUnitario = null;
 
-            BigDecimal quantidadeComPreco =
-                BigDecimal.ZERO;
+            boolean ultimoLoteIdentificado = false;
 
             Date validadeMaisProxima = null;
 
-            // CALCULAR ESTOQUE DOS LOTES
+            // CONSULTAR LOTES DO MAIS RECENTE AO MAIS ANTIGO
 
-            // Consulta os lotes do produto selecionado
+            // Ordena pela data de entrada decrescente.
+            // Em caso de datas iguais, utiliza o maior ID.
+
             for (Document lote : lotes.find(
                 eq("itemId", produtoId)
+            ).sort(
+                new Document("dataEntrada", -1)
+                    .append("_id", -1)
             )) {
+
+                // IDENTIFICAR PREÇO DA ÚLTIMA AQUISIÇÃO
+
+                // O preço do lote mais recente permanece
+                // mesmo quando seu estoque estiver zerado.
+
+                if (
+                    !ultimoLoteIdentificado &&
+                    lote.get("dataEntrada") instanceof Date
+                ) {
+
+                    ultimoLoteIdentificado = true;
+
+                    BigDecimal quantidadeInicial =
+                        obterDecimal(
+                            lote, "quantidadeInicial"
+                        );
+
+                    BigDecimal custoTotal =
+                        obterDecimal(
+                            lote, "custoTotalAquisicao"
+                        );
+
+                    // Calcula o valor unitário utilizando
+                    // o custo e a quantidade original do lote.
+
+                    if (
+                        quantidadeInicial.signum() > 0 &&
+                        custoTotal.signum() > 0
+                    ) {
+
+                        precoUnitario = custoTotal.divide(
+                            quantidadeInicial,
+                            2,
+                            RoundingMode.HALF_UP
+                        ).toPlainString();
+                    }
+                }
+
+                // CALCULAR QUANTIDADE DISPONÍVEL
 
                 BigDecimal quantidadeDisponivel =
                     obterDecimal(
                         lote, "quantidadeDisponivel"
                     );
 
-                BigDecimal quantidadeInicial =
-                    obterDecimal(
-                        lote, "quantidadeInicial"
-                    );
+                // Ignora lotes sem saldo para calcular
+                // o estoque e a validade mais próxima.
 
-                BigDecimal custoTotal =
-                    obterDecimal(
-                        lote, "custoTotalAquisicao"
-                    );
-
-                // Ignora lotes sem quantidade disponível
                 if (quantidadeDisponivel.signum() <= 0) {
                     continue;
                 }
 
+                // Soma a quantidade disponível de todos
+                // os lotes pertencentes ao produto.
+
                 quantidadeTotal = quantidadeTotal.add(
                     quantidadeDisponivel
                 );
-
-                // CALCULAR PREÇO MÉDIO PONDERADO
-
-                if (
-                    quantidadeInicial.signum() > 0 &&
-                    lote.get("custoTotalAquisicao") != null
-                ) {
-
-                    BigDecimal precoDoLote =
-                        custoTotal.divide(
-                            quantidadeInicial,
-                            10,
-                            RoundingMode.HALF_UP
-                        );
-
-                    custoEstoque = custoEstoque.add(
-                        precoDoLote.multiply(
-                            quantidadeDisponivel
-                        )
-                    );
-
-                    quantidadeComPreco =
-                        quantidadeComPreco.add(
-                            quantidadeDisponivel
-                        );
-                }
 
                 // IDENTIFICAR VALIDADE MAIS PRÓXIMA
 
@@ -727,28 +747,16 @@ public class ProdutosService {
                     "dataValidade"
                 );
 
-                if (validade != null) {
-
-                    if (
+                if (
+                    validade != null &&
+                    (
                         validadeMaisProxima == null ||
                         validade.before(validadeMaisProxima)
-                    ) {
-                        validadeMaisProxima = validade;
-                    }
+                    )
+                ) {
+
+                    validadeMaisProxima = validade;
                 }
-            }
-
-            // CALCULAR PREÇO UNITÁRIO
-
-            String precoUnitario = null;
-
-            if (quantidadeComPreco.signum() > 0) {
-
-                precoUnitario = custoEstoque.divide(
-                    quantidadeComPreco,
-                    2,
-                    RoundingMode.HALF_UP
-                ).toPlainString();
             }
 
             // CONVERTER DATA DE VALIDADE
@@ -823,18 +831,23 @@ public class ProdutosService {
         Object valor = documento.get(campo);
 
         if (valor instanceof Decimal128) {
+
             return ((Decimal128) valor).bigDecimalValue();
         }
 
         if (valor instanceof Number) {
+
             return new BigDecimal(valor.toString());
         }
 
         if (valor instanceof String) {
 
             try {
+
                 return new BigDecimal((String) valor);
+
             } catch (NumberFormatException erro) {
+
                 return BigDecimal.ZERO;
             }
         }

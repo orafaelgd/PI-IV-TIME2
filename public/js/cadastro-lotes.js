@@ -79,6 +79,50 @@ document.addEventListener("DOMContentLoaded", () => {
         return resposta;
     }
 
+    // MODAL DE SUCESSO
+
+    async function exibirModalSucessoLote() {
+
+        const modal = document.getElementById("modalSucesso");
+        const caixa = document.getElementById("caixaModalSucesso");
+        const titulo = document.getElementById("tituloModalSucesso");
+
+        titulo.textContent = editando
+            ? "Lote atualizado com sucesso!"
+            : "Lote cadastrado com sucesso!";
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        document.body.style.overflow = "hidden";
+
+        modal.focus();
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+
+                caixa.classList.remove(
+                    "opacity-0",
+                    "translate-y-3",
+                    "scale-95"
+                );
+
+                caixa.classList.add(
+                    "opacity-100",
+                    "translate-y-0",
+                    "scale-100"
+                );
+
+            });
+        });
+
+        await new Promise((resolve) => {
+            setTimeout(resolve, 2000);
+        });
+
+        window.location.href = "todos-lotes.html";
+    }
+
     // MENSAGENS
 
     function mostrarErro(texto) {
@@ -323,8 +367,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         enviando = true;
         botaoSalvar.disabled = true;
+
         botaoSalvar.textContent =
             editando ? "Salvando..." : "Cadastrando...";
+
+        let sucesso = false;
 
         try {
 
@@ -341,21 +388,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 body: JSON.stringify(lote)
             });
 
-            const resultado = await lerResposta(resposta);
+            // Confirma o sucesso da operação
+            await lerResposta(resposta);
 
-            alert(
-                resultado.mensagem ||
-                (editando
-                    ? "Lote atualizado com sucesso!"
-                    : "Lote cadastrado com sucesso!")
-            );
+            sucesso = true;
 
-            if (editando) {
-                window.location.href = "todos-lotes.html";
-            } else {
-                formulario.reset();
-                campoCustoTotal.value = "";
-            }
+            // Exibe o modal de sucesso
+            await exibirModalSucessoLote();
 
         } catch (erro) {
 
@@ -364,12 +403,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } finally {
 
-            enviando = false;
-            botaoSalvar.disabled = false;
+            if (!sucesso) {
 
-            botaoSalvar.textContent = editando
-                ? "Salvar alterações"
-                : "Cadastrar novo lote";
+                enviando = false;
+                botaoSalvar.disabled = false;
+
+                botaoSalvar.textContent = editando
+                    ? "Salvar alterações"
+                    : "Cadastrar novo lote";
+
+            }
         }
     });
 

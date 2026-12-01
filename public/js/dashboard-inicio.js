@@ -137,11 +137,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   async function carregarNomeUsuario() {
     try {
-      const resposta = await requisicaoAutenticada(`${API_URL}/api/usuario`);
+      const resposta = await requisicaoAutenticada(
+        `${API_URL}/api/usuario`,
+      );
 
       const usuario = await lerResposta(resposta);
 
       elementoNome.textContent = usuario.nome || "Usuário";
+
     } catch (erro) {
       console.error("Erro ao carregar usuário:", erro);
 
@@ -168,23 +171,46 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       lotesProximos.textContent = dados.lotesProximosVencimento ?? 0;
 
-      // TABELA DE PRÓXIMOS VENCIMENTOS
-
-      //   carregarProximosVencimentos(dados.proximosVencimentos || []);
     } catch (erro) {
       console.error("Erro ao carregar Dashboard:", erro);
 
       totalProdutos.textContent = "--";
 
       lotesProximos.textContent = "--";
+    }
+  }
 
-      //   mostrarMensagemTabela("Não foi possível carregar os vencimentos.");
+  // CARREGAR OCORRÊNCIAS DE DESPERDÍCIO
+
+  // Consulta os indicadores dos relatórios da conta autenticada
+  async function carregarDesperdicios() {
+    try {
+      const resposta = await requisicaoAutenticada(
+        `${API_URL}/api/relatorios/indicadores`,
+      );
+
+      const dados = await lerResposta(resposta);
+
+      // Recupera o total de ocorrências retornado pelo backend
+      const quantidade = dados.desperdicados;
+
+      // Valida a quantidade recebida
+      if (!Number.isSafeInteger(quantidade) || quantidade < 0) {
+        throw new Error("Quantidade de desperdícios inválida.");
+      }
+
+      // Atualiza o indicador de desperdícios
+      totalDesperdicios.textContent = quantidade;
+
+    } catch (erro) {
+      console.error("Erro ao carregar desperdícios:", erro);
+
+      totalDesperdicios.textContent = "--";
     }
   }
 
   // CARREGAR PRÓXIMOS VENCIMENTOS
 
-  // Usa os lotes já filtrados pelo DashboardService
   function renderizarProximosVencimentos(lotes, dataInicio) {
     tabelaVencimentos.replaceChildren();
 
@@ -207,7 +233,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       colunaProduto.className = "px-3 py-3";
 
-      colunaProduto.textContent = lote.produtoNome || "Produto não encontrado";
+      colunaProduto.textContent =
+        lote.produtoNome || "Produto não encontrado";
 
       // QUANTIDADE DISPONÍVEL
 
@@ -215,11 +242,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       colunaQuantidade.className = "px-3 py-3";
 
-      const quantidade = formatarQuantidade(lote.quantidadeDisponivel);
+      const quantidade = formatarQuantidade(
+        lote.quantidadeDisponivel,
+      );
 
       const unidade = lote.unidadeMedida || "";
 
-      colunaQuantidade.textContent = `${quantidade} ${unidade}`.trim();
+      colunaQuantidade.textContent =
+        `${quantidade} ${unidade}`.trim();
 
       // DATA DE VALIDADE
 
@@ -235,29 +265,78 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const diasRestantes = datasValidas
         ? Math.round(
-            (Date.parse(dataValidade) - Date.parse(dataInicio)) / 86400000,
+            (Date.parse(dataValidade) - Date.parse(dataInicio)) /
+              86400000,
           )
         : NaN;
 
       if (diasRestantes === 0) {
         colunaValidade.textContent = "Vence hoje";
+
       } else if (diasRestantes === 1) {
         colunaValidade.textContent = "Vence amanhã";
+
       } else if (Number.isFinite(diasRestantes)) {
-        colunaValidade.textContent = `Vence em ${diasRestantes} dias`;
+        colunaValidade.textContent =
+          `Vence em ${diasRestantes} dias`;
+
       } else {
         colunaValidade.textContent = "Validade não informada";
       }
 
       // Destaca os lotes que vencem primeiro
+
       if (Number.isFinite(diasRestantes) && diasRestantes <= 1) {
         colunaValidade.classList.add("text-danger");
       }
 
-      linha.append(colunaProduto, colunaQuantidade, colunaValidade);
+      linha.append(
+        colunaProduto,
+        colunaQuantidade,
+        colunaValidade,
+      );
 
       tabelaVencimentos.appendChild(linha);
     });
+  }
+
+  // BUSCAR PRÓXIMOS VENCIMENTOS
+
+  async function buscarProximosVencimentos() {
+    try {
+      const resposta = await requisicaoAutenticada(
+        `${API_VENCIMENTOS}?dias=7`,
+      );
+
+      const dados = await lerResposta(resposta);
+
+      if (
+        !Array.isArray(dados.lotes) ||
+        typeof dados.dataInicio !== "string"
+      ) {
+        throw new Error("Resposta inválida do servidor");
+      }
+
+      // Atualiza o indicador de lotes próximos do vencimento
+
+      lotesProximos.textContent = dados.total;
+
+      // Atualiza a tabela
+
+      renderizarProximosVencimentos(
+        dados.lotes,
+        dados.dataInicio,
+      );
+
+    } catch (erro) {
+      console.error("Erro ao consultar vencimentos:", erro);
+
+      lotesProximos.textContent = "--";
+
+      mostrarMensagemTabela(
+        "Não foi possível carregar os vencimentos.",
+      );
+    }
   }
 
   // CONFIGURAR GRÁFICO
@@ -296,16 +375,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     },
 
     noData: {
-      text: "Aguardando integração dos relatórios",
+      text: "Nenhum dado disponível.",
     },
   };
 
   // INICIALIZAR GRÁFICO
 
-  // Não consulta relatórios globais de outros usuários
+  // Consulta somente os relatórios da conta autenticada
   async function iniciarGrafico() {
     if (!elementoGrafico || typeof ApexCharts === "undefined") {
-      console.error("Biblioteca ou elemento do gráfico não encontrado.");
+      console.error(
+        "Biblioteca ou elemento do gráfico não encontrado.",
+      );
+
       return;
     }
 
@@ -324,16 +406,23 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const registros = dados.evolucaoMensal;
 
+      // FORMATAÇÃO DOS MESES
+
       const meses = registros.map((registro) => {
         const [ano, mes] = registro.mes.split("-");
+
         return `${mes}/${ano}`;
       });
+
+      // QUANTIDADE DE OCORRÊNCIAS POR MÊS
 
       const ocorrencias = registros.map((registro) =>
         Number(registro.totalOcorrencias),
       );
 
       elementoGrafico.replaceChildren();
+
+      // CRIAR GRÁFICO
 
       const grafico = new ApexCharts(elementoGrafico, {
         ...options,
@@ -356,6 +445,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
 
       await grafico.render();
+
     } catch (erro) {
       console.error("Erro ao carregar gráfico:", erro);
 
@@ -374,39 +464,16 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
-    // Não usa os relatórios globais enquanto
-    // suas rotas não estiverem protegidas
-    totalDesperdicios.textContent = "--";
+    // Carrega todas as informações da conta autenticada
 
     await Promise.all([
       carregarNomeUsuario(),
       carregarIndicadores(),
+      carregarDesperdicios(),
       buscarProximosVencimentos(),
       iniciarGrafico(),
     ]);
   }
 
   iniciar();
-
-  async function buscarProximosVencimentos() {
-    try {
-      const resposta = await requisicaoAutenticada(`${API_VENCIMENTOS}?dias=7`);
-
-      const dados = await lerResposta(resposta);
-
-      if (!Array.isArray(dados.lotes) || typeof dados.dataInicio !== "string") {
-        throw new Error("Resposta inválida do servidor");
-      }
-
-      lotesProximos.textContent = dados.total;
-
-      renderizarProximosVencimentos(dados.lotes, dados.dataInicio);
-    } catch (erro) {
-      console.error("Erro ao consultar vencimentos:", erro);
-
-      lotesProximos.textContent = "--";
-
-      mostrarMensagemTabela("Não foi possível carregar os vencimentos.");
-    }
-  }
 });

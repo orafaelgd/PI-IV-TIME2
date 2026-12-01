@@ -1,10 +1,7 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // CONFIGURAÇÕES E ELEMENTOS DO FORMULÁRIO
-    // Define a API utilizada, os motivos permitidos
-    // e os campos necessários para registrar uma saída.
     // =====================================================
 
     const API = "http://localhost:8080/api";
@@ -93,10 +90,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // AUTENTICAÇÃO E CONTROLE DE SESSÃO
-    // Recupera o token do usuário e o utiliza nas
-    // requisições. Caso a sessão seja inválida ou
-    // expirada, limpa os dados locais e redireciona
-    // o usuário para a página de login.
     // =====================================================
 
     function obterToken() {
@@ -123,10 +116,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // COMUNICAÇÃO AUTENTICADA COM O BACKEND
-    // Adiciona o token Bearer às requisições para
-    // permitir que o SessaoService identifique o usuário.
-    // Também identifica respostas de acesso negado
-    // e sessões expiradas.
     // =====================================================
 
     async function requisicaoAutenticada(
@@ -177,9 +166,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // LEITURA DAS RESPOSTAS DA API
-    // Interpreta o conteúdo retornado pelo backend
-    // e transforma respostas com erro em exceções
-    // que podem ser tratadas pelo formulário.
     // =====================================================
 
     async function lerResposta(resposta) {
@@ -212,9 +198,71 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =====================================================
+    // MODAL DE SUCESSO
+    // Exibe a confirmação e redireciona para o histórico.
+    // =====================================================
+
+    async function exibirModalSucessoSaida() {
+
+        const modal =
+            document.getElementById("modalSucesso");
+
+        const caixa =
+            document.getElementById("caixaModalSucesso");
+
+        // Caso o modal não esteja presente no HTML,
+        // redireciona sem comprometer o registro realizado.
+
+        if (!modal || !caixa) {
+            console.error("Modal de sucesso não encontrado.");
+
+            window.location.href =
+                "./historico-desperdicio.html";
+
+            return;
+        }
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        document.body.style.overflow = "hidden";
+
+        modal.focus();
+
+        // Animação de entrada do modal.
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+
+                caixa.classList.remove(
+                    "opacity-0",
+                    "translate-y-3",
+                    "scale-95"
+                );
+
+                caixa.classList.add(
+                    "opacity-100",
+                    "translate-y-0",
+                    "scale-100"
+                );
+
+            });
+        });
+
+        // Mantém o modal aberto durante dois segundos.
+
+        await new Promise((resolve) => {
+            setTimeout(resolve, 2000);
+        });
+
+        // Redireciona para o histórico de saídas.
+
+        window.location.href =
+            "./historico-desperdicio.html";
+    }
+
+    // =====================================================
     // EXIBIÇÃO DAS MENSAGENS DO FORMULÁRIO
-    // Apresenta avisos de validação e erros de
-    // comunicação com o backend ao usuário.
     // =====================================================
 
     function mostrarErro(texto) {
@@ -229,9 +277,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // CONFIGURAÇÃO DA DATA DE SAÍDA
-    // Obtém a data atual considerando o fuso horário
-    // de São Paulo, define o valor inicial do campo
-    // e impede a seleção de datas futuras.
     // =====================================================
 
     function dataAtual() {
@@ -268,9 +313,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // TRATAMENTO DOS DADOS RECEBIDOS DO MONGODB
-    // Converte valores Decimal128, recupera diferentes
-    // formatos de identificadores e padroniza nomes
-    // utilizados nas respostas de produtos e lotes.
     // =====================================================
 
     function converterNumero(valor) {
@@ -329,9 +371,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // SELEÇÃO DE PRODUTOS E LOTES
-    // Identifica os registros escolhidos pelo usuário
-    // e verifica se o lote pertence ao produto,
-    // está disponível e possui saldo positivo.
     // =====================================================
 
     function criarOpcao(valor, texto) {
@@ -364,8 +403,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Prioriza o relacionamento pelo identificador.
-        // Quando necessário, utiliza o nome do produto
-        // para compatibilidade com a resposta da API.
 
         if (lote.itemId) {
             return lote.itemId === produto.id;
@@ -426,10 +463,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // CONTROLE DOS CAMPOS DO FORMULÁRIO
-    // Limpa as informações dos lotes e bloqueia
-    // alterações enquanto os dados estão carregando,
-    // uma saída está sendo enviada ou existe uma
-    // operação pendente de confirmação.
     // =====================================================
 
     function limparLotes() {
@@ -467,8 +500,7 @@ document.addEventListener("DOMContentLoaded", () => {
             campo.disabled = bloquear;
         });
 
-        // O saldo disponível é apenas informativo
-        // e não pode ser editado diretamente.
+        // O saldo disponível é apenas informativo.
 
         quantidadeDisponivel.readOnly = true;
 
@@ -484,8 +516,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Quando existe uma operação pendente,
-        // o botão permite reenviar os mesmos dados
-        // mantendo a chave de idempotência original.
+        // permite reenviar os mesmos dados.
 
         botaoEnviar.disabled =
             carregandoDados ||
@@ -506,10 +537,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // CARREGAMENTO DE PRODUTOS E LOTES
-    // Consulta os dados da conta autenticada na API,
-    // identifica produtos ativos, normaliza os registros
-    // e disponibiliza apenas produtos que possuem
-    // lotes válidos com quantidade em estoque.
     // =====================================================
 
     async function carregarDados() {
@@ -581,8 +608,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     );
                 });
 
-            // Padroniza os identificadores dos lotes
-            // para permitir a associação com os produtos.
+            // Padroniza os identificadores dos lotes.
 
             lotes = listaLotes.map((lote) => ({
                 ...lote,
@@ -638,9 +664,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (erro) {
 
-            // Em caso de falha, limpa as listas e
-            // informa ao usuário que os dados não
-            // puderam ser carregados.
+            // Em caso de falha, limpa as listas.
 
             console.error(
                 "Erro ao carregar produtos e lotes:",
@@ -671,9 +695,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // ATUALIZAÇÃO DOS LOTES CONFORME O PRODUTO
-    // Quando um produto é selecionado, apresenta
-    // somente seus lotes disponíveis, mostrando
-    // o código e a quantidade existente em estoque.
     // =====================================================
 
     produtoSelect.addEventListener("change", () => {
@@ -736,9 +757,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // ATUALIZAÇÃO DO SALDO DO LOTE
-    // Ao selecionar um lote, apresenta automaticamente
-    // a quantidade disponível e limpa a quantidade
-    // anteriormente informada para a saída.
     // =====================================================
 
     loteSelect.addEventListener("change", () => {
@@ -761,9 +779,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // CANCELAMENTO E LIMPEZA DO FORMULÁRIO
-    // Restaura os campos, limpa mensagens e redefine
-    // a data inicial, desde que não exista uma operação
-    // em andamento ou pendente de confirmação.
     // =====================================================
 
     botaoCancelar.addEventListener("click", () => {
@@ -782,9 +797,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // VALIDAÇÃO IMEDIATA DA QUANTIDADE
-    // Verifica durante a digitação se a quantidade
-    // informada é positiva e não ultrapassa o saldo
-    // disponível no lote selecionado.
     // =====================================================
 
     quantidadeSaida.addEventListener("input", () => {
@@ -830,11 +842,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // VALIDAÇÃO E PREPARAÇÃO DA MOVIMENTAÇÃO
-    // Confere todas as informações antes de registrar
-    // uma saída: produto, lote, saldo, quantidade,
-    // data, motivo e observação.
-    // Também gera uma chave única para identificar
-    // a operação e impedir registros duplicados.
     // =====================================================
 
     function prepararOperacao() {
@@ -949,8 +956,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         }
 
-        // Organiza os dados que serão enviados
-        // ao backend para registrar a saída.
+        // Organiza os dados enviados ao backend.
 
         return {
             itemId: produto.id,
@@ -966,10 +972,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // ENVIO DO REGISTRO DE SAÍDA
-    // Valida os campos e envia os dados ao Controller
-    // por uma requisição POST autenticada.
-    // Controla o estado do formulário e mantém os
-    // dados de operações ainda não confirmadas.
     // =====================================================
 
     formulario.addEventListener(
@@ -1015,6 +1017,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             atualizarBloqueio();
 
+            let sucesso = false;
+
             try {
 
                 // Envia os dados da movimentação junto
@@ -1034,26 +1038,18 @@ document.addEventListener("DOMContentLoaded", () => {
                         }
                     );
 
-                const resultado =
-                    await lerResposta(resposta);
+                // Confirma que a saída foi registrada.
 
-                // A confirmação do backend encerra
-                // a operação pendente e permite
-                // limpar os campos do formulário.
+                await lerResposta(resposta);
+
+                // Encerra a operação pendente.
 
                 operacaoPendente = null;
 
-                formulario.reset();
-
-                limparLotes();
-                configurarData();
-
-                alert(
-                    resultado.mensagem ||
-                    "Saída registrada com sucesso!"
-                );
+                sucesso = true;
 
             } catch (erro) {
+
                 console.error(
                     "Erro ao registrar saída:",
                     erro
@@ -1061,7 +1057,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 // Erros HTTP 4xx são tratados como
                 // operações rejeitadas pelo servidor.
-                // Nesse caso, a pendência é removida.
 
                 if (
                     Number.isInteger(erro.status) &&
@@ -1076,11 +1071,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 } else {
 
-                    // Se houver falha de conexão ou
-                    // resultado não confirmado, os dados
-                    // e a chave de idempotência são mantidos.
-                    // Assim, o usuário pode tentar novamente
-                    // sem provocar uma nova baixa no estoque.
+                    // Se houver falha de conexão,
+                    // mantém os dados e a chave de
+                    // idempotência da operação.
 
                     mostrarErro(
                         "Não foi possível confirmar a operação. " +
@@ -1092,13 +1085,28 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
             } finally {
-                enviando = false;
 
-                atualizarBloqueio();
+                // Mantém os campos bloqueados quando
+                // o registro foi realizado com sucesso.
+
+                if (!sucesso) {
+                    enviando = false;
+                    atualizarBloqueio();
+                }
             }
 
-            // Atualiza os produtos e os saldos dos lotes
-            // apenas quando não existe operação pendente.
+            // Exibe o modal somente após a confirmação
+            // de sucesso do backend.
+
+            if (sucesso) {
+
+                await exibirModalSucessoSaida();
+
+                return;
+            }
+
+            // Atualiza produtos e saldos apenas quando
+            // não existe uma operação pendente.
 
             if (!operacaoPendente) {
                 await carregarDados();
@@ -1108,9 +1116,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================================
     // INICIALIZAÇÃO DA TELA
-    // Verifica se existe uma sessão autenticada,
-    // configura a data atual e carrega os produtos
-    // e lotes disponíveis para o usuário.
     // =====================================================
 
     if (!verificarSessao()) {

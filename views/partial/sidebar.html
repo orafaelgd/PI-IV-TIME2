@@ -1,16 +1,22 @@
 <!-- Author: Rafael Gaudencio Dias
-     Ra: 25018953 
+     Ra: 25018953
 -->
 
-<div class="flex w-full flex-col bg-primary-dark text-white md:min-h-screen">
+<div class="flex h-full min-h-screen w-full flex-col self-stretch bg-primary-dark text-white">
+
+  <!-- LOGO -->
   <div
-    class="flex min-h-16 shrink-0 items-center justify-between gap-3 bg-[#e9ebee] px-4 text-gray-950 md:h-[167px] md:justify-center"
+    class="relative flex min-h-16 w-full shrink-0 items-center
+           justify-between overflow-hidden bg-white md:aspect-square
+           md:justify-center"
   >
     <img
       src="/public/images/Logo.jpeg"
       alt="Logo EcoStock"
-      class="h-24 w-24 object-contain sm:h-28 sm:w-28 md:h-36 md:w-36"
+      class="block h-24 w-24 object-contain
+             md:absolute md:inset-0 md:h-full md:w-full md:object-cover"
     />
+
     <button
       type="button"
       data-mobile-menu-toggle
@@ -31,7 +37,7 @@
   <nav
     id="sidebar-navigation"
     aria-label="Menu principal"
-    class="hidden flex-col gap-5 px-3 py-4
+    class="hidden flex-1 flex-col gap-5 bg-primary-dark px-3 py-4
            text-xs font-semibold md:flex md:pt-7"
   >
 
